@@ -15,14 +15,14 @@ include = ["/LICENSE", "/README.md", "src/**/*.rs"]
 tokio = ["dep:tokio"]
 
 [dependencies]
-chrono = "0.4.45"
+chrono = "0.4.46"
 thiserror = "2.0.21"
-tokio = { version = "1.54.1", features = ["time"], optional = true }
+tokio = { version = "1.54.2", features = ["time"], optional = true }
 tracing = "0.1.44"
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "time"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "time"] }
 
 [lints.clippy]
 # Enable all warnings
