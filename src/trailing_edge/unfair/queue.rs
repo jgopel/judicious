@@ -93,7 +93,7 @@ pub struct RateLimiter<const MAX_SIMULTANEOUS: usize> {
 }
 
 impl<const MAX_SIMULTANEOUS: usize> RateLimiter<MAX_SIMULTANEOUS> {
-    #[must_use]
+    #[must_use = "creating a rate limiter has no effect unless you use it to acquire permits"]
     fn new_impl(state: State, interval: chrono::Duration) -> Self {
         let (sender, receiver) = std::sync::mpsc::channel();
         Self {
@@ -107,12 +107,12 @@ impl<const MAX_SIMULTANEOUS: usize> RateLimiter<MAX_SIMULTANEOUS> {
     /// Create a new rate limiter with all slots available.
     ///
     /// If you want to create a new rate limiter with no slots available, use `Self::new_exhausted`.
-    #[must_use]
+    #[must_use = "creating a rate limiter has no effect unless you use it to acquire permits"]
     pub fn new(interval: chrono::Duration) -> Self {
         Self::new_impl(State::default(), interval)
     }
 
-    #[must_use]
+    #[must_use = "creating a rate limiter has no effect unless you use it to acquire permits"]
     fn new_exhausted_impl(interval: chrono::Duration, start_time: chrono::NaiveDateTime) -> Self {
         let state = State {
             expiry_times: std::collections::VecDeque::from([start_time; MAX_SIMULTANEOUS]),
@@ -125,7 +125,7 @@ impl<const MAX_SIMULTANEOUS: usize> RateLimiter<MAX_SIMULTANEOUS> {
     ///
     /// The rate limiter will become available again after the `interval` has passed
     /// from the current time.
-    #[must_use]
+    #[must_use = "creating a rate limiter has no effect unless you use it to acquire permits"]
     pub fn new_exhausted(interval: chrono::Duration) -> Self {
         let start_time = chrono::Utc::now().naive_utc();
         Self::new_exhausted_impl(interval, start_time)

@@ -134,7 +134,7 @@ where
     ///
     /// The `interval` specifies how long a slot remains unavailable *after* a permit is dropped.
     /// Initially, all permits are available.
-    #[must_use]
+    #[must_use = "creating a rate limiter has no effect unless you use it to acquire permits"]
     pub fn new(interval: chrono::Duration) -> Self {
         Self {
             interval,
@@ -159,7 +159,7 @@ where
     ///
     /// This simulates a state where all permits have just been used and dropped
     /// at the current time, so no new permits can be acquired until the `interval` cooldown has passed.
-    #[must_use]
+    #[must_use = "creating a rate limiter has no effect unless you use it to acquire permits"]
     pub fn new_exhausted(interval: chrono::Duration) -> Self {
         let start_time = chrono::Utc::now().naive_utc();
         Self::new_exhausted_impl(interval, start_time)

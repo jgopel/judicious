@@ -16,13 +16,13 @@ tokio = ["dep:tokio"]
 
 [dependencies]
 chrono = "0.4.46"
-thiserror = "2.0.21"
-tokio = { version = "1.54.2", features = ["time"], optional = true }
+thiserror = "2.0.24"
+tokio = { version = "1.55.0", features = ["time"], optional = true }
 tracing = "0.1.45"
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
-tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "time"] }
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "time"] }
 
 [lints.clippy]
 # Enable all warnings
