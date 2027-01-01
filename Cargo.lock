@@ -568,7 +568,7 @@ dependencies = [
 
 [[package]]
 name = "judicious"
-version = "2026.12.3"
+version = "2027.1.0"
 dependencies = [
  "chrono",
  "pretty_assertions",
